@@ -7,14 +7,12 @@ class DiscordClient:
     channel: discord.GuildChannel
     client: discord.Client
     channel_id: int
-    is_connected: bool
     message_id: int
 
     def __init__(self, token, channel_id, message_id):
         self.api_token = token
         self.channel_id = channel_id
         self.message_id = message_id
-        self.is_connected = False
 
         intents = discord.Intents.default()
         intents.message_content = True
@@ -37,7 +35,6 @@ class DiscordClient:
 
     async def on_ready(self):
         print(f'I have successfully logged in as {self.client.user}.')
-        self.is_connected = True
         self.channel = self.client.get_channel(self.channel_id)
         if self.channel:
             print(f'I have attached to text channel #{self.channel}.')
@@ -62,11 +59,6 @@ Last updated @ {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
         await self.client.start(self.api_token)
     
     async def issue_invitation_code_update(self, invitation_code, invitation_code_timestamp):
-        if self.is_connected:
-            print('Issuing updated invitation code to Discord server.')
-            invitation_code_message = await self.channel.fetch_message(self.message_id)
-            await invitation_code_message.edit(content=self.format_invitation_code_message(invitation_code, invitation_code_timestamp))
-            return True
-        else:
-            print('Client not yet connected to Discord server.')
-            return False
+        print('Issuing updated invitation code to Discord server.')
+        invitation_code_message = await self.channel.fetch_message(self.message_id)
+        await invitation_code_message.edit(content=self.format_invitation_code_message(invitation_code, invitation_code_timestamp))
