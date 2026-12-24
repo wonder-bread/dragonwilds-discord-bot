@@ -1,0 +1,13 @@
+[project]
+name = "dragonwilds-discord-bot"
+version = "0.1.0"
+description = "Small project that issues a Discord message containing the most up-to-date invite code parsed from a specified Dragonwilds log file."
+requires-python = ">3.12"
+dependencies = [
+    "discord.py",
+    "python-dotenv",
+    "file-read-backwards"
+]
+
+[project.scripts]
+start-dragonwilds-bot = "dragonwilds_discord_bot.main:main"
