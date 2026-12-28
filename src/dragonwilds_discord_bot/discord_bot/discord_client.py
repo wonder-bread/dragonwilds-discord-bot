@@ -1,6 +1,7 @@
 from datetime import datetime
 import discord
 import logging
+from dragonwilds_discord_bot.util.utilities import format_datetime_obj_utc, log_str
 
 class DiscordClient:
     api_token: str
@@ -34,12 +35,12 @@ class DiscordClient:
         await self.client.wait_until_ready()
 
     async def on_ready(self):
-        print(f'I have successfully logged in as {self.client.user}.')
+        log_str(f'I have successfully logged in as {self.client.user}.')
         self.channel = self.client.get_channel(self.channel_id)
         if self.channel:
-            print(f'I have attached to text channel #{self.channel}.')
+            log_str(f'I have attached to text channel #{self.channel}.')
         else:
-            print(f'I failed to find a channel matching channel ID {self.channel_id}. Are you sure that this channel ID is correct?')
+            log_str(f'I failed to find a channel matching channel ID {self.channel_id}. Are you sure that this channel ID is correct?')
             raise RuntimeError('No channel found for channel ID')
 
     ### custom methods ###
@@ -49,16 +50,16 @@ class DiscordClient:
         return f'''
 -----------------------------------------
 JOIN CODE: [**{invitation_code}**]
-(logged at {invitation_code_timestamp.strftime("%Y-%m-%d %H:%M:%S")})
+(logged at {format_datetime_obj_utc(invitation_code_timestamp)})
 Last updated @ {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 -----------------------------------------'''
     
     async def initialize_bot(self):
-        print('Connecting to Discord...')
+        log_str('Connecting to Discord...')
         discord.utils.setup_logging(level=logging.INFO)
         await self.client.start(self.api_token)
     
     async def issue_invitation_code_update(self, invitation_code, invitation_code_timestamp):
-        print('Issuing updated invitation code to Discord server.')
+        log_str('Issuing updated invitation code to Discord server.')
         invitation_code_message = await self.channel.fetch_message(self.message_id)
         await invitation_code_message.edit(content=self.format_invitation_code_message(invitation_code, invitation_code_timestamp))
