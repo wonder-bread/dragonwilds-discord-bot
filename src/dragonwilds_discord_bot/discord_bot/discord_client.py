@@ -5,7 +5,7 @@ from dragonwilds_discord_bot.util.utilities import format_datetime_obj_utc, log_
 
 class DiscordClient:
     api_token: str
-    channel: discord.GuildChannel
+    channel: discord.abc.GuildChannel
     client: discord.Client
     channel_id: int
     message_id: int
